@@ -118,6 +118,47 @@ A página publicada deve:
 
 **Configuração:** em `Settings > Pages`, escolher `Deploy from a branch`, a branch principal do fork (normalmente `main`) e a pasta **`/docs`**. Confirmar que o site abre e que os três modelos aparecem. A disponibilidade do modo AR depende do browser e dispositivo utilizados; testar num telemóvel compatível.
 
+
+#### 3.3.1. Preparar os modelos e criar os posters (PNG)
+
+Para cada um dos três modelos, devem preparar **um ficheiro `.glb`** (modelo 3D final) e **uma imagem `.png`** (poster). A mesma imagem PNG é utilizada como **poster durante o carregamento do modelo** e como **miniatura do botão correspondente no carrossel**.
+
+**Regras obrigatórias para os nomes dos ficheiros:**
+
+- Usar apenas **letras minúsculas**, sem acentos e sem espaços. Preferir nomes simples, como `sapatilha-1.glb` e `sapatilha-1.png`.
+- O ficheiro `.glb` e o respetivo `.png` devem ter **exatamente o mesmo nome de base**, mudando apenas a extensão. Exemplo: `perfume.glb` e `perfume.png`.
+- Respeitar os nomes e as extensões nos caminhos escritos no código: o GitHub Pages distingue maiúsculas de minúsculas (`modelo.glb` não é o mesmo que `Modelo.glb`).
+
+**Como criar o poster no editor oficial do Model Viewer:**
+
+1. Abrir o [Model Viewer Editor](https://modelviewer.dev/editor/) num computador.
+2. **Arrastar o ficheiro `.glb`** do modelo para a área de visualização do editor.
+3. Ajustar o enquadramento do objeto (rotação e zoom), de modo a apresentá-lo claramente e sem cortes na imagem.
+4. No painel lateral direito, procurar a secção **File Manager** e localizar os controlos **Poster**.
+5. No campo de formato do poster, selecionar **PNG** e manter a resolução **Height: 512** (512 píxeis de altura).
+6. Clicar em **DOWNLOAD POSTER**. **Não é necessário descarregar a cena** (`DOWNLOAD SCENE`): o `.glb` já foi exportado no processo de fotogrametria.
+7. Dar ao PNG descarregado o **mesmo nome de base do GLB**, em minúsculas e sem acentos, e guardar ambos na pasta de modelos do website (por exemplo, `docs/assets/models/`).
+8. Repetir o processo para os três modelos.
+
+**Como configurar o template:**
+
+No ficheiro JavaScript do template, localizar a secção assinalada com `INÍCIO DA ÁREA EDITÁVEL PELOS ALUNOS`. É necessário substituir **apenas os seis caminhos** do array `MODELS`: um `glb` e um `png` para cada um dos três modelos. O mesmo `png` é automaticamente utilizado no poster e no botão do carrossel.
+
+Exemplo de um dos três elementos do array:
+
+```javascript
+{
+  // ALUNO: caminho relativo para o modelo 3D final.
+  glb: "assets/models/perfume.glb",
+  // ALUNO: imagem PNG usada como poster e miniatura do carrossel.
+  png: "assets/models/perfume.png",
+}
+```
+
+Os caminhos são **relativos ao `index.html` situado em `/docs`**: não devem começar com `/` nem incluir `docs/` no início quando os ficheiros estão em `docs/assets/models/`. **Não é necessário alterar o restante JavaScript ou CSS.**
+
+Depois de publicar o GitHub Pages, confirmar que os três modelos carregam, que as três miniaturas mostram as imagens corretas e que é possível alternar entre modelos e ativar AR num dispositivo compatível.
+
 ## 4. Estrutura obrigatória do repositório
 
 O trabalho será desenvolvido num **fork** do repositório-base. Preservem os ficheiros fornecidos pelo docente e organizem as entregas nas pastas indicadas abaixo.
@@ -148,7 +189,9 @@ mdm_project/
 │       └── final/
 └── docs/
     ├── index.html                 # template fornecido
-    └── ...                        # recursos Web e modelos GLB
+    ├── assets/
+    │   └── models/                # 3 ficheiros GLB e 3 posters PNG
+    └── ...                        # restantes recursos do template
 ```
 
 A estrutura representa a organização **esperada no final** do projeto. Os ficheiros e subpastas internos do template `/docs` podem ter outros nomes; **não apagar nem quebrar referências do template existente**. A pasta `final` guarda exclusivamente o modelo final limpo e os recursos necessários à sua visualização; `validation.jpg` é a única fotografia obrigatória por modelo. **Não devem ser submetidos ficheiros brutos da fotogrametria.** Podem ser acrescentados ficheiros de documentação e atribuição de créditos.
@@ -237,6 +280,8 @@ Antes de submeter:
 - [ ] Cada modelo inclui **apenas a versão final limpa e otimizada** e os recursos necessários (sem ficheiros *raw*).
 - [ ] A página GitHub Pages, publicada a partir de **`/docs`**, abre corretamente.
 - [ ] Os **3 modelos** são visualizáveis no `<model-viewer>` e a funcionalidade AR foi testada num dispositivo compatível.
+- [ ] Cada modelo Web tem **um poster PNG** criado no Model Viewer Editor (`Height: 512`), com o mesmo nome de base do GLB, em minúsculas e sem acentos.
+- [ ] Os **seis caminhos** (`glb` e `png` dos três modelos) estão corretamente configurados no array `MODELS`.
 - [ ] Foram indicadas as fontes e licenças dos recursos de terceiros.
 - [ ] O link submetido no Moodle corresponde ao **fork final do grupo**.
 
