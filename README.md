@@ -270,6 +270,7 @@ A entrega é feita **exclusivamente através do Moodle**, submetendo **um link p
 Antes de submeter:
 
 - [ ] O grupo tem **no máximo 3 alunos**.
+- [ ] O repositório tem commits de todos os integrantes do grupo. O integrante que não tiver registado no repositório será desconsiderado.
 - [ ] Foi escolhido **um único cliente**.
 - [ ] O repositório é um **fork** do template e está acessível ao docente.
 - [ ] O ficheiro `PROPOSTA.md` está completo.
