@@ -142,11 +142,11 @@ Para cada um dos três modelos, devem preparar **um ficheiro `.glb`** (modelo 3D
 
 **Como configurar o template:**
 
-No ficheiro JavaScript do template, localizar a secção assinalada com `INÍCIO DA ÁREA EDITÁVEL PELOS ALUNOS`. É necessário substituir **apenas os seis caminhos** do array `MODELS`: um `glb` e um `png` para cada um dos três modelos. O mesmo `png` é automaticamente utilizado no poster e no botão do carrossel.
+No ficheiro index.html do template, localizar a secção assinalada com `INÍCIO DA ÁREA EDITÁVEL PELOS ALUNOS`. É necessário substituir **apenas os seis caminhos** do array `MODELS`: um `glb` e um `png` para cada um dos três modelos. O mesmo `png` é automaticamente utilizado no poster e no botão do carrossel.
 
 Exemplo de um dos três elementos do array:
 
-```javascript
+```html
 {
   // ALUNO: caminho relativo para o modelo 3D final.
   glb: "assets/models/perfume.glb",
@@ -155,7 +155,7 @@ Exemplo de um dos três elementos do array:
 }
 ```
 
-Os caminhos são **relativos ao `index.html` situado em `/docs`**: não devem começar com `/` nem incluir `docs/` no início quando os ficheiros estão em `docs/assets/models/`. **Não é necessário alterar o restante JavaScript ou CSS.**
+Os caminhos são **relativos ao `index.html` situado em `/docs`**: não devem começar com `/` nem incluir `docs/` no início quando os ficheiros estão em `docs/assets/models/`. **Não é necessário alterar o restante HTML ou CSS.**
 
 Depois de publicar o GitHub Pages, confirmar que os três modelos carregam, que as três miniaturas mostram as imagens corretas e que é possível alternar entre modelos e ativar AR num dispositivo compatível.
 
