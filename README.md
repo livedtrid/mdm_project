@@ -94,7 +94,7 @@ Para **cada** modelo, é obrigatório:
 1. Capturar fotografias suficientes para obter uma reconstrução de qualidade, com boa cobertura do objeto, sobreposição e variedade de ângulos. **Cerca de 250 fotografias por objeto é uma recomendação, não um requisito obrigatório.** Não é necessário entregar as fotografias usadas na captura.
 2. Incluir **uma única fotografia de validação por modelo**, que mostre claramente **o objeto físico e, na mesma fotografia, um papel com o nome, o número de aluno de cada elemento do grupo e a data, escritos à mão**. Não são aceites montagens digitais para esta prova.
 3. Gerar um modelo por **fotogrametria**. **Não são aceites** modelos criados por modelação manual, geração por IA, digitalização por outra técnica, descarregados de bibliotecas ou comprados como substitutos destes três modelos.
-4. Entregar o **resultado bruto (*raw*) da reconstrução** e a versão final limpa/otimizada, além das texturas e dos recursos relevantes.
+4. Entregar **apenas o modelo final limpo e otimizado**, acompanhado das texturas e dos recursos necessários à sua correta visualização. Não é necessário incluir ficheiros brutos (*raw*) da reconstrução.
 5. **Limpar o modelo**: remover fundo e superfícies que não pertencem ao objeto, elementos do ambiente, fragmentos, geometria solta, pontos isolados e artefactos de reconstrução.
 6. Corrigir, sempre que possível, problemas evidentes de malha e textura, e garantir orientação, escala e apresentação adequadas.
 7. Exportar uma versão otimizada para utilização na Web, preferencialmente **GLB**, com texturas incorporadas ou corretamente referenciadas.
@@ -139,24 +139,21 @@ mdm_project/
 ├── 3DModels/
 │   ├── 3D Model 1/
 │   │   ├── validation.jpg          # objeto + papel com nomes, numeros de aluno e data
-│   │   ├── raw/                    # resultado bruto da reconstrução
 │   │   └── final/                  # modelo limpo e texturas
 │   ├── 3D Model 2/
 │   │   ├── validation.jpg
-│   │   ├── raw/
 │   │   └── final/
 │   └── 3D Model 3/
 │       ├── validation.jpg
-│       ├── raw/
 │       └── final/
 └── docs/
     ├── index.html                 # template fornecido
     └── ...                        # recursos Web e modelos GLB
 ```
 
-A estrutura representa a organização **esperada no final** do projeto. Os ficheiros e subpastas internos do template `/docs` podem ter outros nomes; **não apagar nem quebrar referências do template existente**. As pastas `raw` e `final` organizam os resultados de cada reconstrução; `validation.jpg` é a única fotografia obrigatória por modelo. Podem ser acrescentados ficheiros de documentação e atribuição de créditos.
+A estrutura representa a organização **esperada no final** do projeto. Os ficheiros e subpastas internos do template `/docs` podem ter outros nomes; **não apagar nem quebrar referências do template existente**. A pasta `final` guarda exclusivamente o modelo final limpo e os recursos necessários à sua visualização; `validation.jpg` é a única fotografia obrigatória por modelo. **Não devem ser submetidos ficheiros brutos da fotogrametria.** Podem ser acrescentados ficheiros de documentação e atribuição de créditos.
 
-**Atenção ao tamanho dos ficheiros:** os ficheiros brutos de reconstrução e os três ZIPs podem tornar o repositório pesado. Não é necessário publicar as fotografias de captura; apenas a fotografia de validação de cada modelo. Organizem e comprimam os restantes recursos de forma responsável, sem destruir as evidências obrigatórias. Confirmem os limites do GitHub antes da entrega: ficheiros superiores ao limite permitido pelo GitHub não devem ser simplesmente adicionados ao repositório. Em caso de impedimento técnico de alojamento, comuniquem ao docente **antes da data de entrega**; links externos não substituem automaticamente a estrutura obrigatória.
+**Atenção ao tamanho dos ficheiros:** não incluam os projetos brutos de reconstrução nem as fotografias utilizadas na captura. Entreguem apenas os modelos finais otimizados, as três fotografias de validação e os restantes recursos obrigatórios. Os ZIPs do Lens Studio também devem ser organizados de forma a evitar ficheiros desnecessários. O objetivo é manter o repositório leve, sem necessidade de Git LFS.
 
 ## 5. Guidelines de fotogrametria
 
@@ -177,7 +174,7 @@ A estrutura representa a organização **esperada no final** do projeto. Os fich
 
 ### Depois da reconstrução
 
-- Inspecionar o resultado bruto antes da limpeza e **guardar uma cópia** desse resultado.
+- Inspecionar o resultado inicial antes da limpeza; podem conservar uma cópia de trabalho **localmente**, mas não a incluam na entrega.
 - Isolar apenas o objeto: eliminar plano de apoio, partes do cenário, nuvens de pontos soltas, fragmentos desconectados e geometria irrelevante.
 - Corrigir a orientação e a escala; avaliar buracos e irregularidades sem inventar detalhes inexistentes.
 - Otimizar número de polígonos, resolução de texturas e tamanho do GLB para uso no browser, preservando a qualidade visual.
@@ -237,7 +234,7 @@ Antes de submeter:
 - [ ] As **3 Lenses** foram testadas no simulador e no telemóvel; existem demonstrações de teste.
 - [ ] Existem **3 modelos originais por fotogrametria**; as aproximadamente 250 fotografias de captura por objeto são apenas uma sugestão e não fazem parte da entrega.
 - [ ] Cada modelo inclui **uma única fotografia** do objeto com papel manuscrito contendo **nomes, números de aluno e data**.
-- [ ] Cada modelo inclui **raw**, versão final limpa e recursos necessários.
+- [ ] Cada modelo inclui **apenas a versão final limpa e otimizada** e os recursos necessários (sem ficheiros *raw*).
 - [ ] A página GitHub Pages, publicada a partir de **`/docs`**, abre corretamente.
 - [ ] Os **3 modelos** são visualizáveis no `<model-viewer>` e a funcionalidade AR foi testada num dispositivo compatível.
 - [ ] Foram indicadas as fontes e licenças dos recursos de terceiros.
