@@ -17,7 +17,7 @@ Cada grupo deverá desenvolver, para o cliente escolhido:
 - **1 página Web pública no GitHub Pages**, construída a partir do template fornecido, com visualização dos 3 modelos através de **Google `<model-viewer>`** e opção de AR em dispositivos compatíveis;
 - **1 proposta breve da agência**, que explique como as experiências se relacionam com a marca e como seriam utilizadas pelo público.
 
-As três Lenses e os três modelos 3D são entregáveis distintos. **Não é obrigatório que os modelos obtidos por fotogrametria sejam usados nas Lenses**, embora essa integração seja valorizada quando tecnicamente adequada.
+As três Lenses e os três modelos 3D são entregáveis distintos.  **Não é obrigatório que os modelos obtidos por fotogrametria sejam usados nas Lenses**, embora essa integração seja valorizada quando tecnicamente adequada.
 
 ## 2. Escolha do cliente — RFP
 
